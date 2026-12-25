@@ -1,0 +1,204 @@
+{
+  "currency": "KZT",
+  "moneyUnit": "whole_tenge_1_to_1_no_x100",
+  "description": "15 вымышленных клиентов РК для тренировочного полигона Bonus24. Все телефоны тестовые (+77XXXXXXXXX), реальные данные не использованы.",
+  "tiers": [
+    {
+      "name": "Гость",
+      "thresholdPoints": 0,
+      "earnRateBps": 200
+    },
+    {
+      "name": "Постоянный клиент",
+      "thresholdPoints": 10000,
+      "earnRateBps": 300
+    },
+    {
+      "name": "Друг Доктора",
+      "thresholdPoints": 40000,
+      "earnRateBps": 500
+    }
+  ],
+  "customers": [
+    {
+      "id": "11111111-1111-4111-8111-000000000001",
+      "phone": "+77011234501",
+      "name": "Серикова Айгуль Маратовна",
+      "tier": "Друг Доктора",
+      "expectedCashbackRateBps": 500,
+      "balance": 18500,
+      "lifetimePoints": 52400,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "VIP-клиент: проверка ставки 5% и крупного списания 15% / защиты маржи 10%."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000002",
+      "phone": "+77022345602",
+      "name": "Нурланов Ербол Талгатович",
+      "tier": "Друг Доктора",
+      "expectedCashbackRateBps": 500,
+      "balance": 45000,
+      "lifetimePoints": 68900,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "VIP-клиент с большим балансом: тест срабатывания ограничения маржи на дорогом товаре DD-043."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000003",
+      "phone": "+77053456703",
+      "name": "Касымова Динара Серикбаевна",
+      "tier": "Друг Доктора",
+      "expectedCashbackRateBps": 500,
+      "balance": 12000,
+      "lifetimePoints": 41200,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Тест смешанных корзин A+B+C+D на ставке 5%."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000004",
+      "phone": "+77074567804",
+      "name": "Ахметов Данияр Болатович",
+      "tier": "Постоянный клиент",
+      "expectedCashbackRateBps": 300,
+      "balance": 6400,
+      "lifetimePoints": 18500,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Базовый постоянный клиент (3%): обычные покупки и списание 15%."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000005",
+      "phone": "+77715678905",
+      "name": "Ибраева Мадина Ермековна",
+      "tier": "Постоянный клиент",
+      "expectedCashbackRateBps": 300,
+      "balance": 8500,
+      "lifetimePoints": 22300,
+      "isFrozen": true,
+      "isNew": false,
+      "notes": "ЗАМОРОЖЕННЫЙ КЛИЕНТ: списание бонусов должно быть заблокировано (0 ₸)."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000006",
+      "phone": "+77756789006",
+      "name": "Жумагалиев Арман Кайратович",
+      "tier": "Постоянный клиент",
+      "expectedCashbackRateBps": 300,
+      "balance": 9200,
+      "lifetimePoints": 31000,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Тест частичного возврата с позиционным аннулированием кешбэка."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000007",
+      "phone": "+77777890107",
+      "name": "Омарова Асель Нуржановна",
+      "tier": "Постоянный клиент",
+      "expectedCashbackRateBps": 300,
+      "balance": 4100,
+      "lifetimePoints": 14600,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Тест полного возврата чека со списанием бонусов (expectedPointsRestored: 0)."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000008",
+      "phone": "+77478901208",
+      "name": "Тлеубаев Бауыржан Аскарович",
+      "tier": "Постоянный клиент",
+      "expectedCashbackRateBps": 300,
+      "balance": 5300,
+      "lifetimePoints": 27400,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Тест повторного чека-дубля (идемпотентность по receiptId)."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000009",
+      "phone": "+77009012309",
+      "name": "Садыкова Гульнара Амангельдиевна",
+      "tier": "Постоянный клиент",
+      "expectedCashbackRateBps": 300,
+      "balance": 3200,
+      "lifetimePoints": 11200,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Тест покупок на Кассе №2 (РМК) и витринном складе."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000010",
+      "phone": "+77080123410",
+      "name": "Мустафин Руслан Жанболатович",
+      "tier": "Гость",
+      "expectedCashbackRateBps": 200,
+      "balance": 950,
+      "lifetimePoints": 4200,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Гость (2%) с небольшим балансом — проверка лимита по балансу клиента."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000011",
+      "phone": "+77011122311",
+      "name": "Бектурова Алия Сериковна",
+      "tier": "Гость",
+      "expectedCashbackRateBps": 200,
+      "balance": 1600,
+      "lifetimePoints": 7800,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Гость (2%): тест чека ниже порога начисления 1000 ₸."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000012",
+      "phone": "+77022233412",
+      "name": "Смагулов Тимур Олжасович",
+      "tier": "Гость",
+      "expectedCashbackRateBps": 200,
+      "balance": 2400,
+      "lifetimePoints": 6500,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Гость (2%): тест покупки акционных товаров группы D."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000013",
+      "phone": "+77053344513",
+      "name": "Абдрахманова Жанна Казбековна",
+      "tier": "Гость",
+      "expectedCashbackRateBps": 200,
+      "balance": 3800,
+      "lifetimePoints": 9100,
+      "isFrozen": false,
+      "isNew": false,
+      "notes": "Гость (2%): тест защиты маржи 10% на тонометре DD-036."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000014",
+      "phone": "+77074455614",
+      "name": "Кенжебаев Алибек Ерланович",
+      "tier": "Гость",
+      "expectedCashbackRateBps": 200,
+      "balance": 0,
+      "lifetimePoints": 0,
+      "isFrozen": false,
+      "isNew": true,
+      "notes": "НОВЫЙ КЛИЕНТ #1: авторегистрация при lookup/commit, баланс 0."
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000015",
+      "phone": "+77715566715",
+      "name": "Тулегенова Камила Бахытовна",
+      "tier": "Гость",
+      "expectedCashbackRateBps": 200,
+      "balance": 0,
+      "lifetimePoints": 0,
+      "isFrozen": false,
+      "isNew": true,
+      "notes": "НОВЫЙ КЛИЕНТ #2: первая покупка на Кассе №2, начисление 2%."
+    }
+  ]
+}

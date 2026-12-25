@@ -1,0 +1,1069 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Бонусная Система 24 — Кассовый API интеграции с 1С:Бухгалтерия для Казахстана",
+    "version": "1.0.0",
+    "description": "Центр медтехники «Домашний доктор». Официальная спецификация высоконадежного REST API для интеграции кассового узла «1С:Бухгалтерия для Казахстана» (ред. 8.3) с программой лояльности «Бонус24». Обеспечивает мгновенный поиск и авторегистрацию покупателей по номеру телефона Казахстана (+77...), онлайн-расчет скидки бонусами (до 50% суммы чека) и кешбэка (3% от доплаты деньгами), атомарное проведение чеков с защитой от двойного списания (дедупликация по receiptId), пропорциональный возврат чеков, сверку кассовой смены (Z-отчет со статусами MATCHED/DISCREPANCY) и пакетную синхронизацию справочника медтехники, цен и складских остатков."
+  },
+  "servers": [
+    {
+      "url": "https://api.bonus24.kz/api/v1",
+      "description": "Продуктивный сервер"
+    },
+    {
+      "url": "http://localhost:3000/api/v1",
+      "description": "Локальный тестовый сервер"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/pos/customers/lookup": {
+      "post": {
+        "summary": "Поиск и автоматическая регистрация клиента по номеру телефона",
+        "description": "Выполняет поиск клиента по номеру мобильного телефона Казахстана (+77...). Если клиент не найден, автоматически регистрирует его и создает счет лояльности. Возвращает актуальный баланс бонусов (1 бонус = 1 KZT) и статус заморозки.",
+        "operationId": "posCustomerLookup",
+        "tags": ["Клиенты"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerLookupInput"
+              },
+              "example": {
+                "phone": "+77011234567"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Данные клиента и счета лояльности успешно получены",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerLookupOutput"
+                },
+                "example": {
+                  "customer": {
+                    "id": "e2f73750-7013-4b08-8e62-c178db421d01",
+                    "phone": "+77011234567",
+                    "name": "Айдар Ахметов",
+                    "isNew": false
+                  },
+                  "loyalty": {
+                    "memberId": "c3e1b7c8-356a-4934-8b65-69cb91a45b12",
+                    "balance": 15000,
+                    "lifetimePoints": 32000,
+                    "isFrozen": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный номер телефона или параметры запроса"
+          },
+          "401": {
+            "description": "Недействительный или отсутствующий API-ключ в заголовке x-api-key"
+          }
+        }
+      }
+    },
+    "/pos/orders/calculate": {
+      "post": {
+        "summary": "Предварительный расчет скидки и прогноза кешбэка",
+        "description": "Рассчитывает максимально допустимую скидку баллами (не более 50% от суммы чека и не более текущего баланса) и прогнозирует размер начисляемого кешбэка (3% от суммы доплаты денежными средствами). Все суммы передаются и возвращаются в тиынах (1 KZT = 100 тиын).",
+        "operationId": "posOrderCalculate",
+        "tags": ["Чеки и заказы"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCalculateInput"
+              },
+              "example": {
+                "phone": "+77011234567",
+                "totalAmountCents": 3450000,
+                "requestedDiscountCents": 500000,
+                "items": [
+                  {
+                    "sku": "OMR-M2-01",
+                    "name": "Тонометр автоматический Omron M2 Basic",
+                    "quantity": 1,
+                    "priceCents": 1850000
+                  },
+                  {
+                    "sku": "BW-PRO110",
+                    "name": "Ингалятор компрессорный B.Well PRO-110",
+                    "quantity": 1,
+                    "priceCents": 1600000
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Расчет скидки и кешбэка успешно выполнен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderCalculateOutput"
+                },
+                "example": {
+                  "customer": {
+                    "id": "e2f73750-7013-4b08-8e62-c178db421d01",
+                    "phone": "+77011234567",
+                    "name": "Айдар Ахметов"
+                  },
+                  "loyalty": {
+                    "memberId": "c3e1b7c8-356a-4934-8b65-69cb91a45b12",
+                    "balance": 1500000,
+                    "isFrozen": false
+                  },
+                  "order": {
+                    "totalAmountCents": 3450000,
+                    "maxDiscountCents": 1725000,
+                    "appliedDiscountCents": 500000,
+                    "payableAmountCents": 2950000,
+                    "projectedCashbackCents": 88500,
+                    "cashbackRate": 0.03
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректная сумма чека или параметры заказа"
+          },
+          "401": {
+            "description": "Недействительный или отсутствующий API-ключ в заголовке x-api-key"
+          }
+        }
+      }
+    },
+    "/pos/orders/commit": {
+      "post": {
+        "summary": "Атомарная фиксация чека продажи с дедупликацией",
+        "description": "Атомарно списывает бонусы, начисляет кешбэк и регистрирует чек в системе. Гарантирует строгую идемпотентность: повторный запрос с тем же receiptId возвращает сохраненный результат без повторных списаний/начислений.",
+        "operationId": "posOrderCommit",
+        "tags": ["Чеки и заказы"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCommitInput"
+              },
+              "example": {
+                "receiptId": "1C-REC-99901",
+                "phone": "+77011234567",
+                "totalAmountCents": 3450000,
+                "discountCents": 500000,
+                "items": [
+                  {
+                    "sku": "OMR-M2-01",
+                    "name": "Тонометр автоматический Omron M2 Basic",
+                    "quantity": 1,
+                    "priceCents": 1850000
+                  },
+                  {
+                    "sku": "BW-PRO110",
+                    "name": "Ингалятор компрессорный B.Well PRO-110",
+                    "quantity": 1,
+                    "priceCents": 1600000
+                  }
+                ],
+                "cashierNote": "Касса 1, Чек 99901",
+                "shiftNumber": 101
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Чек успешно проведен, бонусы списаны и начислены",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderCommitOutput"
+                },
+                "example": {
+                  "receiptId": "1C-REC-99901",
+                  "orderId": "d7a46452-f61b-4f93-b673-c87d4a5eb23b",
+                  "customer": {
+                    "id": "e2f73750-7013-4b08-8e62-c178db421d01",
+                    "phone": "+77011234567",
+                    "name": "Айдар Ахметов"
+                  },
+                  "loyalty": {
+                    "memberId": "c3e1b7c8-356a-4934-8b65-69cb91a45b12",
+                    "balanceBefore": 1500000,
+                    "balanceAfter": 1088500,
+                    "pointsDebited": 500000,
+                    "pointsEarned": 88500
+                  },
+                  "order": {
+                    "totalAmountCents": 3450000,
+                    "discountCents": 500000,
+                    "payableAmountCents": 2950000,
+                    "cashbackRate": 0.03
+                  },
+                  "committedAt": "2026-12-21T10:15:30.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные параметры чека или превышен баланс баллов"
+          },
+          "401": {
+            "description": "Недействительный или отсутствующий API-ключ в заголовке x-api-key"
+          },
+          "409": {
+            "description": "Конфликт статуса счета (например, заморозка лояльности)"
+          }
+        }
+      }
+    },
+    "/pos/orders/refund": {
+      "post": {
+        "summary": "Оформление полного или частичного возврата чека",
+        "description": "Оформляет возврат чека продажи с пропорциональным восстановлением списанных бонусов и аннулированием начисленного кешбэка. Рассчитывает точную сумму выдачи денежных средств из кассы.",
+        "operationId": "posOrderRefund",
+        "tags": ["Чеки и заказы"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderRefundInput"
+              },
+              "example": {
+                "receiptId": "1C-REC-99901",
+                "refundReceiptId": "1C-REF-99901",
+                "returnAmountCents": 1600000,
+                "items": [
+                  {
+                    "sku": "BW-PRO110",
+                    "name": "Ингалятор компрессорный B.Well PRO-110",
+                    "quantity": 1,
+                    "priceCents": 1600000
+                  }
+                ],
+                "cashierNote": "Частичный возврат: ингалятор не подошел по комплектации"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Возврат успешно проведен, баллы пересчитаны",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderRefundOutput"
+                },
+                "example": {
+                  "refundReceiptId": "1C-REF-99901",
+                  "orderId": "d7a46452-f61b-4f93-b673-c87d4a5eb23b",
+                  "receiptId": "1C-REC-99901",
+                  "customer": {
+                    "id": "e2f73750-7013-4b08-8e62-c178db421d01",
+                    "phone": "+77011234567",
+                    "name": "Айдар Ахметов"
+                  },
+                  "loyalty": {
+                    "memberId": "c3e1b7c8-356a-4934-8b65-69cb91a45b12",
+                    "balanceBefore": 1088500,
+                    "balanceAfter": 1279420,
+                    "pointsRestored": 231884,
+                    "pointsRevoked": 40964
+                  },
+                  "refund": {
+                    "returnAmountCents": 1600000,
+                    "refundCashAmountCents": 1368116,
+                    "isFullRefund": false,
+                    "remainingOrderAmountCents": 1850000
+                  },
+                  "refundedAt": "2026-12-21T11:45:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректная сумма возврата или чек не найден"
+          },
+          "401": {
+            "description": "Недействительный или отсутствующий API-ключ в заголовке x-api-key"
+          },
+          "404": {
+            "description": "Исходный чек продажи с указанным receiptId не найден"
+          }
+        }
+      }
+    },
+    "/pos/shifts/close": {
+      "post": {
+        "summary": "Закрытие кассовой смены и сверка Z-отчета",
+        "description": "Закрывает смену на стороне системы лояльности и проводит автоматическую сверку финансового Z-отчета 1С со статусами MATCHED или DISCREPANCY.",
+        "operationId": "posShiftClose",
+        "tags": ["Кассовые смены"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShiftCloseInput"
+              },
+              "example": {
+                "shiftNumber": 101,
+                "openedAt": "2026-12-21T08:00:00.000Z",
+                "closedAt": "2026-12-21T20:00:00.000Z",
+                "oneCDiscountCents": 500000,
+                "oneCTotalSalesCents": 3450000,
+                "oneCReceiptsCount": 1,
+                "cashierNote": "Z-отчет смены №101 кассы №1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Смена закрыта, Z-отчет успешно сверен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftCloseOutput"
+                },
+                "example": {
+                  "reconciliationId": "f1882d90-3498-4c8d-9fa3-b1c431d10e52",
+                  "shiftNumber": 101,
+                  "openedAt": "2026-12-21T08:00:00.000Z",
+                  "closedAt": "2026-12-21T20:00:00.000Z",
+                  "status": "MATCHED",
+                  "summary": {
+                    "totalSalesCents": 3450000,
+                    "totalDiscountPointsCents": 500000,
+                    "totalEarnedPointsCents": 88500,
+                    "receiptsCount": 1,
+                    "oneCDiscountCents": 500000,
+                    "discountDiscrepancyCents": 0
+                  },
+                  "message": "Сверка смены №101 пройдена успешно: скидки полностью сходятся (расхождение 0 KZT).",
+                  "closedAtFormatted": "21.12.2026 20:00:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный номер смены или суммы сверки"
+          },
+          "401": {
+            "description": "Недействительный или отсутствующий API-ключ в заголовке x-api-key"
+          }
+        }
+      }
+    },
+    "/pos/catalog/sync": {
+      "post": {
+        "summary": "Пакетная синхронизация номенклатуры, цен и остатков медтехники",
+        "description": "Принимает пакет номенклатурных позиций медтехники из 1С, обновляет розничные цены в KZT и складские остатки.",
+        "operationId": "posCatalogSync",
+        "tags": ["Номенклатура и каталог"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogSyncInput"
+              },
+              "example": {
+                "items": [
+                  {
+                    "sku": "OMR-M2-01",
+                    "name": "Тонометр автоматический Omron M2 Basic",
+                    "brand": "Omron",
+                    "priceCents": 1850000,
+                    "stockQuantity": 24,
+                    "category": "Тонометры"
+                  },
+                  {
+                    "sku": "ARM-FS913L",
+                    "name": "Трость опорная Armed FS913L телескопическая",
+                    "brand": "Armed",
+                    "priceCents": 450000,
+                    "stockQuantity": 15,
+                    "category": "Средства реабилитации"
+                  },
+                  {
+                    "sku": "BW-PRO110",
+                    "name": "Ингалятор компрессорный B.Well PRO-110",
+                    "brand": "B.Well",
+                    "priceCents": 1600000,
+                    "stockQuantity": 18,
+                    "category": "Ингаляторы и небулайзеры"
+                  }
+                ],
+                "syncSource": "1C_ENTERPRISE"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Пакет номенклатуры успешно обработан и синхронизирован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogSyncOutput"
+                },
+                "example": {
+                  "processedCount": 3,
+                  "createdCount": 0,
+                  "updatedCount": 3,
+                  "items": [
+                    {
+                      "id": "7616223e-8fa9-43c2-bf72-46387caec1a8",
+                      "sku": "OMR-M2-01",
+                      "name": "Тонометр автоматический Omron M2 Basic",
+                      "brand": "Omron",
+                      "priceCents": 1850000,
+                      "stockQuantity": 24,
+                      "category": "Тонометры"
+                    },
+                    {
+                      "id": "967650f9-a864-4e31-8ca6-b81b2ae5041a",
+                      "sku": "ARM-FS913L",
+                      "name": "Трость опорная Armed FS913L телескопическая",
+                      "brand": "Armed",
+                      "priceCents": 450000,
+                      "stockQuantity": 15,
+                      "category": "Средства реабилитации"
+                    },
+                    {
+                      "id": "b3f0254c-1d57-4186-bce7-76b4ef84c264",
+                      "sku": "BW-PRO110",
+                      "name": "Ингалятор компрессорный B.Well PRO-110",
+                      "brand": "B.Well",
+                      "priceCents": 1600000,
+                      "stockQuantity": 18,
+                      "category": "Ингаляторы и небулайзеры"
+                    }
+                  ],
+                  "syncedAt": "2026-12-21T09:30:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Пустой список товаров или недопустимые поля"
+          },
+          "401": {
+            "description": "Недействительный или отсутствующий API-ключ в заголовке x-api-key"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "Постоянный сервисный секретный ключ кассового узла или сервера 1С:Предприятие для авторизации запросов."
+      }
+    },
+    "schemas": {
+      "CustomerLookupInput": {
+        "type": "object",
+        "required": ["phone"],
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Номер мобильного телефона клиента в Казахстане (поддерживаются форматы +77011234567, 87011234567, 7011234567).",
+            "example": "+77011234567"
+          }
+        }
+      },
+      "CustomerLookupOutput": {
+        "type": "object",
+        "required": ["customer", "loyalty"],
+        "properties": {
+          "customer": {
+            "type": "object",
+            "required": ["id", "phone", "name", "isNew"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Уникальный идентификатор покупателя в системе лояльности"
+              },
+              "phone": {
+                "type": "string",
+                "description": "Нормализованный номер телефона (+77...)"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "description": "ФИО клиента (если заполнено)"
+              },
+              "isNew": {
+                "type": "boolean",
+                "description": "Признак автоматической регистрации нового покупателя в момент текущего вызова"
+              }
+            }
+          },
+          "loyalty": {
+            "type": "object",
+            "required": ["memberId", "balance", "lifetimePoints", "isFrozen"],
+            "properties": {
+              "memberId": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Идентификатор участника программы лояльности"
+              },
+              "balance": {
+                "type": "integer",
+                "description": "Текущий доступный баланс бонусов (1 бонус = 1 KZT)"
+              },
+              "lifetimePoints": {
+                "type": "integer",
+                "description": "Суммарно начислено бонусов за все время участия"
+              },
+              "isFrozen": {
+                "type": "boolean",
+                "description": "Флаг блокировки/заморозки счета карты лояльности"
+              }
+            }
+          }
+        }
+      },
+      "OrderItem": {
+        "type": "object",
+        "required": ["name", "quantity", "priceCents"],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Артикул или код номенклатуры 1С",
+            "example": "OMR-M2-01"
+          },
+          "name": {
+            "type": "string",
+            "description": "Наименование товара",
+            "example": "Тонометр автоматический Omron M2 Basic"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Количество единиц товара",
+            "example": 1
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Розничная цена за единицу товара в тиынах (1 KZT = 100 тиын)",
+            "example": 1850000
+          }
+        }
+      },
+      "OrderCalculateInput": {
+        "type": "object",
+        "required": ["phone", "totalAmountCents"],
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Номер телефона клиента",
+            "example": "+77011234567"
+          },
+          "totalAmountCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Общая сумма чека в тиынах",
+            "example": 3450000
+          },
+          "requestedDiscountCents": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Желаемая скидка бонусами в тиынах (не более 50% чека)",
+            "example": 500000
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            },
+            "description": "Товарные позиции чека ККМ"
+          }
+        }
+      },
+      "OrderCalculateOutput": {
+        "type": "object",
+        "required": ["customer", "loyalty", "order"],
+        "properties": {
+          "customer": {
+            "type": "object",
+            "required": ["id", "phone", "name"],
+            "properties": {
+              "id": { "type": "string", "format": "uuid" },
+              "phone": { "type": "string" },
+              "name": { "type": "string", "nullable": true }
+            }
+          },
+          "loyalty": {
+            "type": "object",
+            "required": ["memberId", "balance", "isFrozen"],
+            "properties": {
+              "memberId": { "type": "string", "format": "uuid" },
+              "balance": { "type": "integer" },
+              "isFrozen": { "type": "boolean" }
+            }
+          },
+          "order": {
+            "type": "object",
+            "required": [
+              "totalAmountCents",
+              "maxDiscountCents",
+              "appliedDiscountCents",
+              "payableAmountCents",
+              "projectedCashbackCents",
+              "cashbackRate"
+            ],
+            "properties": {
+              "totalAmountCents": {
+                "type": "integer",
+                "description": "Исходная сумма чека в тиынах"
+              },
+              "maxDiscountCents": {
+                "type": "integer",
+                "description": "Максимально допустимая правилами скидка баллами (до 50% суммы чека)"
+              },
+              "appliedDiscountCents": {
+                "type": "integer",
+                "description": "Фактически примененная скидка бонусами"
+              },
+              "payableAmountCents": {
+                "type": "integer",
+                "description": "Итоговая сумма к оплате деньгами/картой (totalAmountCents - appliedDiscountCents)"
+              },
+              "projectedCashbackCents": {
+                "type": "integer",
+                "description": "Прогнозируемое начисление кешбэка в тиынах (3% от суммы доплаты)"
+              },
+              "cashbackRate": {
+                "type": "number",
+                "description": "Ставка кешбэка (по умолчанию 0.03)"
+              }
+            }
+          }
+        }
+      },
+      "OrderCommitInput": {
+        "type": "object",
+        "required": ["receiptId", "phone", "totalAmountCents"],
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "description": "Уникальный номер чека ККМ в 1С (ключ идемпотентности)",
+            "example": "1C-REC-99901"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Номер телефона клиента",
+            "example": "+77011234567"
+          },
+          "totalAmountCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Итоговая сумма чека до скидки в тиынах",
+            "example": 3450000
+          },
+          "discountCents": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Согласованная скидка бонусами в тиынах",
+            "example": 500000
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            },
+            "description": "Товарный состав чека"
+          },
+          "cashierNote": {
+            "type": "string",
+            "description": "Служебный комментарий кассира или идентификатор рабочего места ККМ",
+            "example": "Касса 1, Чек 99901"
+          },
+          "shiftNumber": {
+            "type": "integer",
+            "description": "Номер текущей кассовой смены",
+            "example": 101
+          }
+        }
+      },
+      "OrderCommitOutput": {
+        "type": "object",
+        "required": ["receiptId", "orderId", "customer", "loyalty", "order", "committedAt"],
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "description": "Подтвержденный номер чека 1С"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Внутренний UUID созданного заказа в системе лояльности"
+          },
+          "customer": {
+            "type": "object",
+            "required": ["id", "phone", "name"],
+            "properties": {
+              "id": { "type": "string", "format": "uuid" },
+              "phone": { "type": "string" },
+              "name": { "type": "string", "nullable": true }
+            }
+          },
+          "loyalty": {
+            "type": "object",
+            "required": ["memberId", "balanceBefore", "balanceAfter", "pointsDebited", "pointsEarned"],
+            "properties": {
+              "memberId": { "type": "string", "format": "uuid" },
+              "balanceBefore": { "type": "integer", "description": "Баланс баллов до операции" },
+              "balanceAfter": { "type": "integer", "description": "Итоговый баланс баллов после операции" },
+              "pointsDebited": { "type": "integer", "description": "Количество списанных бонусов" },
+              "pointsEarned": { "type": "integer", "description": "Количество начисленных бонусов кешбэка" }
+            }
+          },
+          "order": {
+            "type": "object",
+            "required": ["totalAmountCents", "discountCents", "payableAmountCents", "cashbackRate"],
+            "properties": {
+              "totalAmountCents": { "type": "integer" },
+              "discountCents": { "type": "integer" },
+              "payableAmountCents": { "type": "integer" },
+              "cashbackRate": { "type": "number" }
+            }
+          },
+          "committedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Метка времени проведения чека в стандарте ISO-8601"
+          }
+        }
+      },
+      "OrderRefundInput": {
+        "type": "object",
+        "required": ["receiptId", "refundReceiptId"],
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "description": "Номер исходного чека продажи в 1С",
+            "example": "1C-REC-99901"
+          },
+          "refundReceiptId": {
+            "type": "string",
+            "description": "Уникальный номер чека на возврат в 1С (ключ идемпотентности)",
+            "example": "1C-REF-99901"
+          },
+          "returnAmountCents": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Сумма возврата по чеку в тиынах (если не передана, оформляется полный возврат чека)",
+            "example": 1600000
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            },
+            "description": "Список возвращаемых товарных позиций"
+          },
+          "cashierNote": {
+            "type": "string",
+            "description": "Причина возврата или комментарий кассира",
+            "example": "Частичный возврат: не подошла комплектация"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Опциональный номер телефона покупателя для дополнительной валидации"
+          }
+        }
+      },
+      "OrderRefundOutput": {
+        "type": "object",
+        "required": ["refundReceiptId", "orderId", "receiptId", "customer", "loyalty", "refund", "refundedAt"],
+        "properties": {
+          "refundReceiptId": {
+            "type": "string",
+            "description": "Номер чека возврата 1С"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор заказа в системе лояльности"
+          },
+          "receiptId": {
+            "type": "string",
+            "description": "Номер исходного чека продажи"
+          },
+          "customer": {
+            "type": "object",
+            "required": ["id", "phone", "name"],
+            "properties": {
+              "id": { "type": "string", "format": "uuid" },
+              "phone": { "type": "string" },
+              "name": { "type": "string", "nullable": true }
+            }
+          },
+          "loyalty": {
+            "type": "object",
+            "required": ["memberId", "balanceBefore", "balanceAfter", "pointsRestored", "pointsRevoked"],
+            "properties": {
+              "memberId": { "type": "string", "format": "uuid" },
+              "balanceBefore": { "type": "integer" },
+              "balanceAfter": { "type": "integer" },
+              "pointsRestored": { "type": "integer", "description": "Количество пропорционально восстановленных бонусов" },
+              "pointsRevoked": { "type": "integer", "description": "Количество пропорционально аннулированных бонусов кешбэка" }
+            }
+          },
+          "refund": {
+            "type": "object",
+            "required": ["returnAmountCents", "refundCashAmountCents", "isFullRefund", "remainingOrderAmountCents"],
+            "properties": {
+              "returnAmountCents": { "type": "integer", "description": "Сумма оформленного возврата в тиынах" },
+              "refundCashAmountCents": { "type": "integer", "description": "Сумма наличными/безналичными к выдаче клиенту из кассы" },
+              "isFullRefund": { "type": "boolean", "description": "Признак полного закрытия/возврата чека продажи" },
+              "remainingOrderAmountCents": { "type": "integer", "description": "Оставшаяся сумма чека после частичного возврата" }
+            }
+          },
+          "refundedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Время регистрации возврата в системе"
+          }
+        }
+      },
+      "ShiftCloseInput": {
+        "type": "object",
+        "required": ["shiftNumber", "oneCDiscountCents"],
+        "properties": {
+          "shiftNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Порядковый номер закрываемой кассовой смены",
+            "example": 101
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата и время открытия смены",
+            "example": "2026-12-21T08:00:00.000Z"
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата и время закрытия смены",
+            "example": "2026-12-21T20:00:00.000Z"
+          },
+          "oneCDiscountCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Сумма скидок бонусами по данным отчетов 1С (в тиынах)",
+            "example": 500000
+          },
+          "oneCTotalSalesCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Общая выручка смены по данным 1С (в тиынах)",
+            "example": 3450000
+          },
+          "oneCReceiptsCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Количество пробитых чеков за смену по данным 1С",
+            "example": 1
+          },
+          "cashierNote": {
+            "type": "string",
+            "description": "Служебный комментарий к Z-отчету",
+            "example": "Z-отчет смены №101 кассы №1"
+          }
+        }
+      },
+      "ShiftCloseOutput": {
+        "type": "object",
+        "required": [
+          "reconciliationId",
+          "shiftNumber",
+          "openedAt",
+          "closedAt",
+          "status",
+          "summary",
+          "message",
+          "closedAtFormatted"
+        ],
+        "properties": {
+          "reconciliationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор акта сверки кассовой смены"
+          },
+          "shiftNumber": {
+            "type": "integer",
+            "description": "Номер сверенной смены"
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["MATCHED", "DISCREPANCY"],
+            "description": "Статус финансовой сверки: MATCHED (суммы сошлись) или DISCREPANCY (обнаружено расхождение)"
+          },
+          "summary": {
+            "type": "object",
+            "required": [
+              "totalSalesCents",
+              "totalDiscountPointsCents",
+              "totalEarnedPointsCents",
+              "receiptsCount",
+              "oneCDiscountCents",
+              "discountDiscrepancyCents"
+            ],
+            "properties": {
+              "totalSalesCents": { "type": "integer", "description": "Суммарная выручка по данным сервера" },
+              "totalDiscountPointsCents": { "type": "integer", "description": "Суммарная скидка бонусами по данным сервера" },
+              "totalEarnedPointsCents": { "type": "integer", "description": "Суммарно начислено кешбэка за смену" },
+              "receiptsCount": { "type": "integer", "description": "Количество чеков по данным сервера" },
+              "oneCDiscountCents": { "type": "integer", "description": "Сумма скидок по данным 1С" },
+              "discountDiscrepancyCents": { "type": "integer", "description": "Разница скидок между 1С и сервером" }
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "Человекочитаемое резюме результатов сверки"
+          },
+          "closedAtFormatted": {
+            "type": "string",
+            "description": "Форматированная локальная дата закрытия смены"
+          }
+        }
+      },
+      "CatalogItem": {
+        "type": "object",
+        "required": ["sku", "name", "priceCents"],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Уникальный артикул номенклатуры в 1С",
+            "example": "OMR-M2-01"
+          },
+          "name": {
+            "type": "string",
+            "description": "Полное торговое наименование товара",
+            "example": "Тонометр автоматический Omron M2 Basic"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Бренд или производитель медтехники",
+            "example": "Omron"
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Розничная цена в тиынах (1 KZT = 100 тиын)",
+            "example": 1850000
+          },
+          "stockQuantity": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Текущий остаток на складе",
+            "example": 24
+          },
+          "category": {
+            "type": "string",
+            "description": "Товарная категория",
+            "example": "Тонометры"
+          }
+        }
+      },
+      "CatalogSyncInput": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            },
+            "description": "Массив выгружаемых из 1С номенклатурных позиций медтехники"
+          },
+          "syncSource": {
+            "type": "string",
+            "default": "1C_ENTERPRISE",
+            "description": "Источник синхронизации (идентификатор узла 1С)",
+            "example": "1C_ENTERPRISE"
+          }
+        }
+      },
+      "CatalogSyncOutput": {
+        "type": "object",
+        "required": ["processedCount", "createdCount", "updatedCount", "items", "syncedAt"],
+        "properties": {
+          "processedCount": {
+            "type": "integer",
+            "description": "Количество обработанных позиций номенклатуры"
+          },
+          "createdCount": {
+            "type": "integer",
+            "description": "Количество впервые созданных товаров"
+          },
+          "updatedCount": {
+            "type": "integer",
+            "description": "Количество обновленных товаров"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "sku", "name", "priceCents", "stockQuantity"],
+              "properties": {
+                "id": { "type": "string", "format": "uuid" },
+                "sku": { "type": "string" },
+                "name": { "type": "string" },
+                "brand": { "type": "string", "nullable": true },
+                "priceCents": { "type": "integer" },
+                "stockQuantity": { "type": "integer" },
+                "category": { "type": "string", "nullable": true }
+              }
+            }
+          },
+          "syncedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Метка времени завершения синхронизации"
+          }
+        }
+      }
+    }
+  }
+}

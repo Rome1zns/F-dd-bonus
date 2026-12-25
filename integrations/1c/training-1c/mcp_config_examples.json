@@ -1,0 +1,107 @@
+{
+  "_comment": "Безопасные шаблоны конфигурации для тренировочного полигона 1С «Домашний доктор» (Bonus24) на macOS + ROCTUP/1c-mcp-toolkit. Реальные пароли и ключи сюда НЕ записывать!",
+  "claude_code_builtin_epf": {
+    "_description": "Рекомендуемый способ для macOS (Universal Binary arm64/x86_64): встроенный HTTP MCP-сервер из обработки build/MCP_Toolkit.epf",
+    "_file_hint": "~/.claude.json или .mcp.json в корне проекта",
+    "mcpServers": {
+      "onec-toolkit": {
+        "type": "http",
+        "url": "http://localhost:6003/mcp",
+        "headers": {
+          "X-Client-Name": "bonus24-training-claude-code"
+        }
+      }
+    },
+    "_launch_notes": [
+      "1. Откройте ТЕСТОВУЮ копию базы 1С (не боевую!).",
+      "2. В меню 1С откройте файл обработки build/MCP_Toolkit.epf (Файл -> Открыть).",
+      "3. Нажмите кнопку запуска встроенного сервера (порт по умолчанию 6003).",
+      "4. Проверьте доступность: curl http://localhost:6003/mcp"
+    ]
+  },
+  "codex_builtin_epf": {
+    "_description": "Подключение того же встроенного сервера build/MCP_Toolkit.epf (http://localhost:6003/mcp) для Codex CLI / Desktop",
+    "_file_hint": "~/.codex/config.toml (секция ниже показана в JSON-эквиваленте)",
+    "mcp_servers": {
+      "onec-toolkit": {
+        "url": "http://localhost:6003/mcp",
+        "enabled": true,
+        "startup_timeout_sec": 10,
+        "tool_timeout_sec": 30
+      }
+    },
+    "_toml_equivalent": "[mcp_servers.onec-toolkit]\nurl = \"http://localhost:6003/mcp\"\nenabled = true\nstartup_timeout_sec = 10\ntool_timeout_sec = 30"
+  },
+  "python_proxy_fallback": {
+    "_description": "Резервный вариант: запуск Python-прокси onec_mcp_toolkit_proxy через stdio (если встроенный HTTP-сервер EPF недоступен)",
+    "mcpServers": {
+      "onec-toolkit-proxy": {
+        "command": "python3",
+        "args": [
+          "-m",
+          "onec_mcp_toolkit_proxy"
+        ],
+        "env": {
+          "ONEC_BASE_URL": "http://localhost:6003",
+          "ONEC_INFOBASE_PATH": "<ВПИСАТЬ_ВРУЧНУЮ>",
+          "ONEC_USER": "Bonus24_ReadOnly",
+          "ONEC_PASSWORD": "<ВПИСАТЬ_ВРУЧНУЮ>",
+          "ONEC_READONLY": "true",
+          "ONEC_TIMEOUT_SECONDS": "15"
+        }
+      }
+    }
+  },
+  "docker_proxy_fallback": {
+    "_description": "Резервный вариант через Docker-контейнер на macOS (host.docker.internal ведёт к 1С на вашем Mac)",
+    "mcpServers": {
+      "onec-toolkit-docker": {
+        "command": "docker",
+        "args": [
+          "run",
+          "--rm",
+          "-i",
+          "-e",
+          "ONEC_BASE_URL=http://host.docker.internal:6003",
+          "-e",
+          "ONEC_USER=Bonus24_ReadOnly",
+          "-e",
+          "ONEC_PASSWORD=<ВПИСАТЬ_ВРУЧНУЮ>",
+          "-e",
+          "ONEC_READONLY=true",
+          "roctup/1c-mcp-toolkit-proxy:latest"
+        ]
+      }
+    }
+  },
+  "bonus24_api_example_env": {
+    "_description": "Безопасный пример параметров подключения к API Bonus24 (ТОЛЬКО плейсхолдеры, без боевых секретов)",
+    "BONUS24_API_HOST": "<API_HOST>",
+    "BONUS24_API_PORT": 3000,
+    "BONUS24_API_BASE_PATH": "/api/v1/pos",
+    "BONUS24_API_KEY": "<API_KEY>",
+    "BONUS24_REQUEST_TIMEOUT_MS": 2000,
+    "BONUS24_TIMEOUT_SECONDS": 2,
+    "BONUS24_CURRENCY": "KZT",
+    "BONUS24_MONEY_UNIT": "whole_tenge_no_x100",
+    "BONUS24_MAX_REDEMPTION_PERCENT": 15,
+    "BONUS24_MIN_EARN_ORDER_TENGE": 1000,
+    "BONUS24_MIN_MARGIN_PERCENT": 10,
+    "BONUS24_RESTORE_POINTS_ON_REFUND": false,
+    "BONUS24_POS_ENDPOINTS": [
+      "POST /pos/customers/lookup",
+      "POST /pos/orders/calculate",
+      "POST /pos/orders/commit",
+      "POST /pos/orders/refund",
+      "POST /pos/shifts/close",
+      "GET /pos/shifts/reconciliations",
+      "POST /pos/catalog/sync",
+      "POST /pos/otp/request",
+      "POST /pos/otp/verify",
+      "GET /pos/margin-groups",
+      "GET /pos/bonus-rules",
+      "PATCH /pos/bonus-rules",
+      "POST /pos/catalog/margin-group"
+    ]
+  }
+}

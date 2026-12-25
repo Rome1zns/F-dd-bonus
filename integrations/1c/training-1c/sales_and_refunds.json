@@ -1,0 +1,913 @@
+{
+  "currency": "KZT",
+  "moneyUnit": "whole_tenge_1_to_1_no_x100",
+  "timezone": "Asia/Almaty (+05:00)",
+  "rulesApplied": {
+    "maxRedemptionPercent": 15,
+    "minEarnOrderAmountCents": 1000,
+    "minMarginPercent": 10,
+    "zeroCashbackWhenDiscountApplied": true,
+    "restorePointsOnRefund": false,
+    "marginGroupMultipliers": {
+      "A": 1.0,
+      "B": 0.7,
+      "C": 0.4,
+      "D": 0.0
+    }
+  },
+  "shifts": [
+    {
+      "shiftNumber": 101,
+      "openedAt": "2026-12-21T09:00:00+05:00",
+      "closedAt": "2026-12-21T21:00:00+05:00",
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "oneCTotalSalesCents": 265810,
+      "oneCDiscountCents": 8576,
+      "oneCReceiptsCount": 10,
+      "rawReceiptEntriesCount": 10,
+      "expectedTotalEarnedPointsCents": 5397,
+      "expectedDiscountDiscrepancyCents": 0,
+      "expectedStatus": "MATCHED",
+      "notes": "Эталонная смена без расхождений (10 уникальных чеков на Кассе №1)."
+    },
+    {
+      "shiftNumber": 102,
+      "openedAt": "2026-12-22T09:00:00+05:00",
+      "closedAt": "2026-12-22T21:00:00+05:00",
+      "cashRegister": "Касса №2 (РМК)",
+      "oneCTotalSalesCents": 273450,
+      "oneCDiscountCents": 5950,
+      "oneCReceiptsCount": 9,
+      "rawReceiptEntriesCount": 10,
+      "expectedTotalEarnedPointsCents": 5390,
+      "expectedDiscountDiscrepancyCents": 0,
+      "expectedStatus": "MATCHED",
+      "notes": "Смена на Кассе №2 (РМК): в массиве receipts 10 записей, но CHK-102-002 отправлен повторно (ретрай). Итог сверяется по 9 уникальным чекам -> MATCHED."
+    },
+    {
+      "shiftNumber": 103,
+      "openedAt": "2026-12-23T09:00:00+05:00",
+      "closedAt": "2026-12-23T21:00:00+05:00",
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "oneCTotalSalesCents": 536170,
+      "oneCDiscountCents": 15944,
+      "oneCReceiptsCount": 10,
+      "rawReceiptEntriesCount": 10,
+      "expectedTotalEarnedPointsCents": 7461,
+      "expectedBonus24DiscountCents": 14444,
+      "expectedDiscountDiscrepancyCents": 1500,
+      "expectedStatus": "DISCREPANCY",
+      "notes": "НАМЕРЕННОЕ РАСХОЖДЕНИЕ для тренировки сверки: в Bonus24 списано 14444 ₸, а в Z-отчёте 1С указано 15944 ₸ (разница 1500 ₸ — имитация ручной скидки кассира в 1С без запроса в Bonus24)."
+    }
+  ],
+  "receipts": [
+    {
+      "receiptId": "CHK-101-001",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77011234501",
+      "soldAt": "2026-12-21T09:18:00+05:00",
+      "items": [
+        {
+          "sku": "DD-014",
+          "name": "Бандаж послеоперационный абдоминальный",
+          "quantity": 1,
+          "priceCents": 18500
+        }
+      ],
+      "totalAmountCents": 18500,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 18500,
+      "expectedCashbackCents": 925,
+      "scenarioTag": "normal_purchase",
+      "notes": "Друг Доктора (5%), группа A (×1.0), без списания."
+    },
+    {
+      "receiptId": "CHK-101-002",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77074567804",
+      "soldAt": "2026-12-21T10:05:00+05:00",
+      "items": [
+        {
+          "sku": "DD-041",
+          "name": "Термометр инфракрасный бесконтактный WF-4000",
+          "quantity": 1,
+          "priceCents": 15900
+        },
+        {
+          "sku": "DD-063",
+          "name": "Маски медицинские трёхслойные (уп. 50 шт.)",
+          "quantity": 1,
+          "priceCents": 2400
+        }
+      ],
+      "totalAmountCents": 18300,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 18300,
+      "expectedCashbackCents": 506,
+      "scenarioTag": "mixed_groups_a_c",
+      "notes": "Постоянный клиент (3%): смешанная корзина A + C (кандидат на частичный возврат)."
+    },
+    {
+      "receiptId": "CHK-101-003",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77011122311",
+      "soldAt": "2026-12-21T10:42:00+05:00",
+      "items": [
+        {
+          "sku": "DD-067-10",
+          "name": "Салфетки марлевые стерильные 16×14 (мини-упаковка 10 шт.)",
+          "quantity": 1,
+          "priceCents": 850
+        }
+      ],
+      "totalAmountCents": 850,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 850,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "below_min_threshold",
+      "notes": "Сумма 850 ₸ < порога 1000 ₸ — кешбэк обязан быть 0."
+    },
+    {
+      "receiptId": "CHK-101-004",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77074567804",
+      "soldAt": "2026-12-21T11:30:00+05:00",
+      "items": [
+        {
+          "sku": "DD-024",
+          "name": "Подушка ортопедическая с эффектом памяти для сна",
+          "quantity": 1,
+          "priceCents": 22900
+        }
+      ],
+      "totalAmountCents": 22900,
+      "requestedDiscountCents": 5000,
+      "expectedDiscountCents": 3435,
+      "expectedPayableCents": 19465,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "redemption_15pct_zero_cashback",
+      "notes": "Запрошено 5000 ₸, лимит 15% = 3435 ₸. При списании кешбэк = 0."
+    },
+    {
+      "receiptId": "CHK-101-005",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77022233412",
+      "soldAt": "2026-12-21T12:15:00+05:00",
+      "items": [
+        {
+          "sku": "DD-053-SALE",
+          "name": "Солевая лампа гималайская «Скала» 3–4 кг (акция — распродажа витрины)",
+          "quantity": 1,
+          "priceCents": 6900
+        },
+        {
+          "sku": "DD-062-PROMO",
+          "name": "Аптечка домашняя и автомобильная универсальная (акция -20%)",
+          "quantity": 1,
+          "priceCents": 4960
+        }
+      ],
+      "totalAmountCents": 11860,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 11860,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "margin_group_d_excluded",
+      "notes": "Только акционные товары группы D (×0.0) — кешбэк = 0."
+    },
+    {
+      "receiptId": "CHK-101-006",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77715678905",
+      "soldAt": "2026-12-21T13:10:00+05:00",
+      "items": [
+        {
+          "sku": "DD-016",
+          "name": "Корсет пояснично-крестцовый полужёсткий",
+          "quantity": 1,
+          "priceCents": 34500
+        }
+      ],
+      "totalAmountCents": 34500,
+      "requestedDiscountCents": 3000,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 34500,
+      "expectedCashbackCents": 1035,
+      "scenarioTag": "frozen_customer",
+      "notes": "Замороженный клиент (isFrozen: true): скидка принудительно 0, кешбэк 3% начисляется."
+    },
+    {
+      "receiptId": "CHK-101-007",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77053344513",
+      "soldAt": "2026-12-21T14:22:00+05:00",
+      "items": [
+        {
+          "sku": "DD-036",
+          "name": "Тонометр автоматический на плечо с адаптером M3 Comfort",
+          "quantity": 1,
+          "priceCents": 44500
+        }
+      ],
+      "totalAmountCents": 44500,
+      "requestedDiscountCents": 3800,
+      "expectedDiscountCents": 1166,
+      "expectedPayableCents": 43334,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "margin_protection_10pct",
+      "marginProtectionMaxDiscountCents": 1166,
+      "notes": "Тонометр DD-036 (узкая маржа 12.36%): защита маржи режет скидку с 3800 ₸ до 1166 ₸ (кешбэк = 0)."
+    },
+    {
+      "receiptId": "CHK-101-008",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77074455614",
+      "soldAt": "2026-12-21T15:40:00+05:00",
+      "items": [
+        {
+          "sku": "DD-037",
+          "name": "Глюкометр высокоточный Instant",
+          "quantity": 1,
+          "priceCents": 14500
+        },
+        {
+          "sku": "DD-038",
+          "name": "Тест-полоски для глюкометра (50 шт.)",
+          "quantity": 1,
+          "priceCents": 9800
+        }
+      ],
+      "totalAmountCents": 24300,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 24300,
+      "expectedCashbackCents": 281,
+      "scenarioTag": "new_customer_first_purchase",
+      "notes": "Новый клиент #1 (balance=0, Гость 2%): группы B + C."
+    },
+    {
+      "receiptId": "CHK-101-009",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77777890107",
+      "soldAt": "2026-12-21T17:05:00+05:00",
+      "items": [
+        {
+          "sku": "DD-002",
+          "name": "Ходунки шагающие регулируемые",
+          "quantity": 1,
+          "priceCents": 26500
+        }
+      ],
+      "totalAmountCents": 26500,
+      "requestedDiscountCents": 4100,
+      "expectedDiscountCents": 3975,
+      "expectedPayableCents": 22525,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "redemption_15pct_zero_cashback",
+      "notes": "Списание 15% (3975 ₸ < баланса 4100 ₸). Кандидат на полный возврат со списанием бонусов."
+    },
+    {
+      "receiptId": "CHK-101-010",
+      "shiftNumber": 101,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77053456703",
+      "soldAt": "2026-12-21T19:12:00+05:00",
+      "items": [
+        {
+          "sku": "DD-017",
+          "name": "Ортез коленный с шарнирами",
+          "quantity": 1,
+          "priceCents": 42000
+        },
+        {
+          "sku": "DD-040",
+          "name": "Пульсоксиметр напалечный SpO2 OLED",
+          "quantity": 1,
+          "priceCents": 11200
+        },
+        {
+          "sku": "DD-028",
+          "name": "Пелёнки впитывающие одноразовые 60×90 см (30 шт.)",
+          "quantity": 1,
+          "priceCents": 7900
+        },
+        {
+          "sku": "DD-032-MD",
+          "name": "Судно медицинское подкладное с крышкой (уценка — потёртость упаковки)",
+          "quantity": 1,
+          "priceCents": 2500
+        }
+      ],
+      "totalAmountCents": 63600,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 63600,
+      "expectedCashbackCents": 2650,
+      "scenarioTag": "mixed_groups_a_b_c_d",
+      "notes": "Эталонный чек со всеми 4 группами (A+B+C+D) на ставке 5%. Кандидат на частичный возврат группы D."
+    },
+    {
+      "receiptId": "CHK-102-001",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77009012309",
+      "soldAt": "2026-12-22T09:25:00+05:00",
+      "items": [
+        {
+          "sku": "DD-042",
+          "name": "Небулайзер компрессорный детский и взрослый NE-C28",
+          "quantity": 1,
+          "priceCents": 46800
+        }
+      ],
+      "totalAmountCents": 46800,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 46800,
+      "expectedCashbackCents": 1404,
+      "scenarioTag": "cash_register_2",
+      "notes": "Продажа на Кассе №2 (РМК), витринный склад, группа A, ставка 3%."
+    },
+    {
+      "receiptId": "CHK-102-002",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77478901208",
+      "soldAt": "2026-12-22T10:15:00+05:00",
+      "items": [
+        {
+          "sku": "DD-047",
+          "name": "Ирригатор полости рта стационарный + 5 насадок",
+          "quantity": 1,
+          "priceCents": 28900
+        }
+      ],
+      "totalAmountCents": 28900,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 28900,
+      "expectedCashbackCents": 607,
+      "scenarioTag": "cash_register_2",
+      "notes": "Оригинал чека (будет повторно отправлен как дубль CHK-102-002)."
+    },
+    {
+      "receiptId": "CHK-102-002",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77478901208",
+      "soldAt": "2026-12-22T10:15:42+05:00",
+      "items": [
+        {
+          "sku": "DD-047",
+          "name": "Ирригатор полости рта стационарный + 5 насадок",
+          "quantity": 1,
+          "priceCents": 28900
+        }
+      ],
+      "totalAmountCents": 28900,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 28900,
+      "expectedCashbackCents": 607,
+      "scenarioTag": "duplicate_retry_receipt_id",
+      "isDuplicateRetry": true,
+      "duplicateOfReceiptId": "CHK-102-002",
+      "notes": "ПОВТОРНЫЙ РЕТРАЙ того же receiptId CHK-102-002 (таймаут сети). Нельзя начислять бонусы второй раз!"
+    },
+    {
+      "receiptId": "CHK-102-003",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77715566715",
+      "soldAt": "2026-12-22T11:20:00+05:00",
+      "items": [
+        {
+          "sku": "DD-074",
+          "name": "Аспиратор назальный детский электронный WC-150",
+          "quantity": 1,
+          "priceCents": 13800
+        }
+      ],
+      "totalAmountCents": 13800,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 13800,
+      "expectedCashbackCents": 193,
+      "scenarioTag": "new_customer_first_purchase",
+      "notes": "Новый клиент #2 на Кассе №2 (Гость 2%, группа B ×0.7)."
+    },
+    {
+      "receiptId": "CHK-102-004",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77756789006",
+      "soldAt": "2026-12-22T12:48:00+05:00",
+      "items": [
+        {
+          "sku": "DD-020",
+          "name": "Компрессионные чулки 2 класс компрессии",
+          "quantity": 1,
+          "priceCents": 36000
+        },
+        {
+          "sku": "DD-064",
+          "name": "Перчатки смотровые нитриловые неопудренные (100 шт.)",
+          "quantity": 1,
+          "priceCents": 5800
+        }
+      ],
+      "totalAmountCents": 41800,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 41800,
+      "expectedCashbackCents": 1150,
+      "scenarioTag": "normal_purchase",
+      "notes": "Обычная покупка на Кассе №2 (A + C, 3%). Кандидат на полный возврат без скидки."
+    },
+    {
+      "receiptId": "CHK-102-005",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77080123410",
+      "soldAt": "2026-12-22T13:35:00+05:00",
+      "items": [
+        {
+          "sku": "DD-026",
+          "name": "Подгузники для взрослых ночные (30 шт., размер L)",
+          "quantity": 1,
+          "priceCents": 14800
+        }
+      ],
+      "totalAmountCents": 14800,
+      "requestedDiscountCents": 950,
+      "expectedDiscountCents": 950,
+      "expectedPayableCents": 13850,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "redemption_partial_zero_cashback",
+      "notes": "Лимит по балансу (950 ₸ < 15% = 2220 ₸). При списании кешбэк = 0."
+    },
+    {
+      "receiptId": "CHK-102-006",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77022345602",
+      "soldAt": "2026-12-22T15:02:00+05:00",
+      "items": [
+        {
+          "sku": "DD-055",
+          "name": "Аппарат магнитотерапии Алмаг-01",
+          "quantity": 1,
+          "priceCents": 56000
+        }
+      ],
+      "totalAmountCents": 56000,
+      "requestedDiscountCents": 5000,
+      "expectedDiscountCents": 5000,
+      "expectedPayableCents": 51000,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "redemption_partial_zero_cashback",
+      "notes": "Частичное списание 5000 ₸ (< 15% = 8400 ₸). Кешбэк = 0."
+    },
+    {
+      "receiptId": "CHK-102-007",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77011234501",
+      "soldAt": "2026-12-22T16:18:00+05:00",
+      "items": [
+        {
+          "sku": "DD-071",
+          "name": "Крем-бальзам для диабетической стопы с мочевиной 10%",
+          "quantity": 2,
+          "priceCents": 3800
+        },
+        {
+          "sku": "DD-076-DISC",
+          "name": "Бутылочка антиколиковая 260 мл (уценка — дисконт)",
+          "quantity": 1,
+          "priceCents": 3900
+        }
+      ],
+      "totalAmountCents": 11500,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 11500,
+      "expectedCashbackCents": 266,
+      "scenarioTag": "mixed_groups_b_d",
+      "notes": "Витрина Касса №2: B (×0.7) + D (×0.0), ставка 5%."
+    },
+    {
+      "receiptId": "CHK-102-008",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77011122311",
+      "soldAt": "2026-12-22T17:40:00+05:00",
+      "items": [
+        {
+          "sku": "DD-067-10",
+          "name": "Салфетки марлевые стерильные 16×14 (мини-упаковка 10 шт.)",
+          "quantity": 1,
+          "priceCents": 850
+        }
+      ],
+      "totalAmountCents": 850,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 850,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "below_min_threshold",
+      "notes": "Проверка порога 1000 ₸ на Кассе №2: 850 ₸ -> кешбэк 0."
+    },
+    {
+      "receiptId": "CHK-102-009",
+      "shiftNumber": 102,
+      "cashRegister": "Касса №2 (РМК)",
+      "warehouse": "Витрина / Касса №2",
+      "phone": "+77009012309",
+      "soldAt": "2026-12-22T19:05:00+05:00",
+      "items": [
+        {
+          "sku": "DD-051",
+          "name": "Облучатель-рециркулятор бактерицидный настенный",
+          "quantity": 1,
+          "priceCents": 59000
+        }
+      ],
+      "totalAmountCents": 59000,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 59000,
+      "expectedCashbackCents": 1770,
+      "scenarioTag": "cash_register_2",
+      "notes": "Крупная покупка на Кассе №2, группа A, ставка 3%."
+    },
+    {
+      "receiptId": "CHK-103-001",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77022345602",
+      "soldAt": "2026-12-23T09:40:00+05:00",
+      "items": [
+        {
+          "sku": "DD-043",
+          "name": "Кислородный концентратор домашний 5 л/мин",
+          "quantity": 1,
+          "priceCents": 265000
+        }
+      ],
+      "totalAmountCents": 265000,
+      "requestedDiscountCents": 39750,
+      "expectedDiscountCents": 9444,
+      "expectedPayableCents": 255556,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "margin_protection_10pct",
+      "marginProtectionMaxDiscountCents": 9444,
+      "notes": "Кислородный концентратор DD-043 (узкая маржа 13.21%): запрошено 15% (39750 ₸), защита маржи режет до 9444 ₸!"
+    },
+    {
+      "receiptId": "CHK-103-002",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77011234501",
+      "soldAt": "2026-12-23T10:55:00+05:00",
+      "items": [
+        {
+          "sku": "DD-001",
+          "name": "Инвалидная коляска механическая складная",
+          "quantity": 1,
+          "priceCents": 118000
+        }
+      ],
+      "totalAmountCents": 118000,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 118000,
+      "expectedCashbackCents": 5900,
+      "scenarioTag": "normal_purchase",
+      "notes": "Крупная покупка инвалидной коляски, группа A, ставка 5%."
+    },
+    {
+      "receiptId": "CHK-103-003",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77074567804",
+      "soldAt": "2026-12-23T11:50:00+05:00",
+      "items": [
+        {
+          "sku": "DD-038",
+          "name": "Тест-полоски для глюкометра (50 шт.)",
+          "quantity": 2,
+          "priceCents": 9800
+        },
+        {
+          "sku": "DD-063",
+          "name": "Маски медицинские трёхслойные (уп. 50 шт.)",
+          "quantity": 1,
+          "priceCents": 2400
+        }
+      ],
+      "totalAmountCents": 22000,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 22000,
+      "expectedCashbackCents": 264,
+      "scenarioTag": "normal_purchase",
+      "notes": "Расходники группы C (×0.4), ставка 3%."
+    },
+    {
+      "receiptId": "CHK-103-004",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77053456703",
+      "soldAt": "2026-12-23T12:45:00+05:00",
+      "items": [
+        {
+          "sku": "DD-014",
+          "name": "Бандаж послеоперационный абдоминальный",
+          "quantity": 1,
+          "priceCents": 18500
+        }
+      ],
+      "totalAmountCents": 18500,
+      "requestedDiscountCents": 2000,
+      "expectedDiscountCents": 2000,
+      "expectedPayableCents": 16500,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "redemption_partial_zero_cashback",
+      "notes": "Частичное списание 2000 ₸ (< 15% = 2775 ₸). Кешбэк = 0."
+    },
+    {
+      "receiptId": "CHK-103-005",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77022233412",
+      "soldAt": "2026-12-23T13:30:00+05:00",
+      "items": [
+        {
+          "sku": "DD-062-PROMO",
+          "name": "Аптечка домашняя и автомобильная универсальная (акция -20%)",
+          "quantity": 2,
+          "priceCents": 4960
+        }
+      ],
+      "totalAmountCents": 9920,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 9920,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "margin_group_d_excluded",
+      "notes": "Акционные аптечки группы D — кешбэк 0."
+    },
+    {
+      "receiptId": "CHK-103-006",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77756789006",
+      "soldAt": "2026-12-23T14:50:00+05:00",
+      "items": [
+        {
+          "sku": "DD-040",
+          "name": "Пульсоксиметр напалечный SpO2 OLED",
+          "quantity": 2,
+          "priceCents": 11200
+        }
+      ],
+      "totalAmountCents": 22400,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 22400,
+      "expectedCashbackCents": 470,
+      "scenarioTag": "normal_purchase",
+      "notes": "Два пульсоксиметра (группа B ×0.7, ставка 3%)."
+    },
+    {
+      "receiptId": "CHK-103-007",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77080123410",
+      "soldAt": "2026-12-23T16:10:00+05:00",
+      "items": [
+        {
+          "sku": "DD-067-10",
+          "name": "Салфетки марлевые стерильные 16×14 (мини-упаковка 10 шт.)",
+          "quantity": 1,
+          "priceCents": 850
+        }
+      ],
+      "totalAmountCents": 850,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 850,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "below_min_threshold",
+      "notes": "Покупка 850 ₸ < 1000 ₸ — кешбэк 0."
+    },
+    {
+      "receiptId": "CHK-103-008",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77009012309",
+      "soldAt": "2026-12-23T17:15:00+05:00",
+      "items": [
+        {
+          "sku": "DD-016",
+          "name": "Корсет пояснично-крестцовый полужёсткий",
+          "quantity": 1,
+          "priceCents": 34500
+        }
+      ],
+      "totalAmountCents": 34500,
+      "requestedDiscountCents": 3000,
+      "expectedDiscountCents": 3000,
+      "expectedPayableCents": 31500,
+      "expectedCashbackCents": 0,
+      "scenarioTag": "redemption_partial_zero_cashback",
+      "notes": "Списание 3000 ₸ (< 15% = 5175 ₸). В смене 103 эта часть участвует в проверке расхождения."
+    },
+    {
+      "receiptId": "CHK-103-009",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77074455614",
+      "soldAt": "2026-12-23T18:20:00+05:00",
+      "items": [
+        {
+          "sku": "DD-024",
+          "name": "Подушка ортопедическая с эффектом памяти для сна",
+          "quantity": 1,
+          "priceCents": 22900
+        },
+        {
+          "sku": "DD-071",
+          "name": "Крем-бальзам для диабетической стопы с мочевиной 10%",
+          "quantity": 1,
+          "priceCents": 3800
+        }
+      ],
+      "totalAmountCents": 26700,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 26700,
+      "expectedCashbackCents": 511,
+      "scenarioTag": "mixed_groups_a_b",
+      "notes": "Гость (2%): A (×1.0) + B (×0.7)."
+    },
+    {
+      "receiptId": "CHK-103-010",
+      "shiftNumber": 103,
+      "cashRegister": "Касса №1 (АТОЛ-55Ф / Webkassa)",
+      "warehouse": "Основной склад (Абая)",
+      "phone": "+77011234501",
+      "soldAt": "2026-12-23T19:45:00+05:00",
+      "items": [
+        {
+          "sku": "DD-028",
+          "name": "Пелёнки впитывающие одноразовые 60×90 см (30 шт.)",
+          "quantity": 2,
+          "priceCents": 7900
+        },
+        {
+          "sku": "DD-032-MD",
+          "name": "Судно медицинское подкладное с крышкой (уценка — потёртость упаковки)",
+          "quantity": 1,
+          "priceCents": 2500
+        }
+      ],
+      "totalAmountCents": 18300,
+      "requestedDiscountCents": 0,
+      "expectedDiscountCents": 0,
+      "expectedPayableCents": 18300,
+      "expectedCashbackCents": 316,
+      "scenarioTag": "mixed_groups_c_d",
+      "notes": "Друг Доктора (5%): C (×0.4) + D (×0.0)."
+    }
+  ],
+  "refunds": [
+    {
+      "receiptId": "CHK-102-004",
+      "refundReceiptId": "REF-102-001",
+      "isFullRefund": true,
+      "phone": "+77756789006",
+      "refundedAt": "2026-12-22T18:10:00+05:00",
+      "returnAmountCents": 41800,
+      "items": [
+        {
+          "sku": "DD-020",
+          "name": "Компрессионные чулки 2 класс компрессии",
+          "quantity": 1,
+          "priceCents": 36000
+        },
+        {
+          "sku": "DD-064",
+          "name": "Перчатки смотровые нитриловые неопудренные (100 шт.)",
+          "quantity": 1,
+          "priceCents": 5800
+        }
+      ],
+      "expectedRefundCashAmountCents": 41800,
+      "expectedPointsRestored": 0,
+      "expectedPointsRevoked": 1150,
+      "notes": "Полный возврат обычного чека без бонусной скидки: клиенту возвращаются все уплаченные деньги, ранее начисленный кешбэк полностью аннулируется, expectedPointsRestored = 0."
+    },
+    {
+      "receiptId": "CHK-101-009",
+      "refundReceiptId": "REF-101-001",
+      "isFullRefund": true,
+      "phone": "+77777890107",
+      "refundedAt": "2026-12-21T18:50:00+05:00",
+      "returnAmountCents": 26500,
+      "items": [
+        {
+          "sku": "DD-002",
+          "name": "Ходунки шагающие регулируемые",
+          "quantity": 1,
+          "priceCents": 26500
+        }
+      ],
+      "expectedRefundCashAmountCents": 22525,
+      "expectedPointsRestored": 0,
+      "expectedPointsRevoked": 0,
+      "notes": "Полный возврат чека со списанием 3975 бонусов: по актуальному правилу Bonus24 (Этап 24) списанные бонусы НЕ восстанавливаются (expectedPointsRestored = 0), а деньгами возвращается только реально оплаченная часть (26500 - 3975 = 22525 ₸)."
+    },
+    {
+      "receiptId": "CHK-101-010",
+      "refundReceiptId": "REF-101-002",
+      "isFullRefund": false,
+      "phone": "+77053456703",
+      "refundedAt": "2026-12-21T20:15:00+05:00",
+      "returnAmountCents": 2500,
+      "items": [
+        {
+          "sku": "DD-032-MD",
+          "name": "Судно медицинское подкладное с крышкой (уценка — потёртость упаковки)",
+          "quantity": 1,
+          "priceCents": 2500
+        }
+      ],
+      "expectedRefundCashAmountCents": 2500,
+      "expectedPointsRestored": 0,
+      "expectedPointsRevoked": 0,
+      "notes": "Частичный возврат товара группы D (уценка) из смешанного чека: позиционный расчёт аннулирует ровно 0 бонусов, не затрагивая кешбэк за остальные товары (A+B+C). Списанные бонусы не возвращаются (expectedPointsRestored = 0)."
+    },
+    {
+      "receiptId": "CHK-101-002",
+      "refundReceiptId": "REF-101-003",
+      "isFullRefund": false,
+      "phone": "+77074567804",
+      "refundedAt": "2026-12-21T20:30:00+05:00",
+      "returnAmountCents": 15900,
+      "items": [
+        {
+          "sku": "DD-041",
+          "name": "Термометр инфракрасный бесконтактный WF-4000",
+          "quantity": 1,
+          "priceCents": 15900
+        }
+      ],
+      "expectedRefundCashAmountCents": 15900,
+      "expectedPointsRestored": 0,
+      "expectedPointsRevoked": 477,
+      "notes": "Частичный возврат термометра DD-041 (группа A) из чека DD-041+DD-063: аннулируется только кешбэк за DD-041 (по SKU), кешбэк за маски DD-063 остаётся. Списанные бонусы не возвращаются (expectedPointsRestored = 0)."
+    }
+  ]
+}

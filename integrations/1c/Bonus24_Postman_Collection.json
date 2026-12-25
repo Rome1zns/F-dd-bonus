@@ -1,0 +1,417 @@
+{
+  "info": {
+    "_postman_id": "7b0d9e84-18d2-43bb-a5a4-58e132c324fa",
+    "name": "Бонусная Система 24 — Комплект интеграции 1С (Домашний доктор)",
+    "description": "Комплект запросов Postman v2.1.0 для тестирования и отладки интеграции кассового шлюза программы лояльности «Бонус24» с учетной системой «1С:Бухгалтерия для Казахстана» сети медтехники «Домашний доктор». Содержит все 6 ключевых кассовых сценариев: поиск/авторегистрация клиентов, онлайн-расчет скидок и кешбэка, атомарное проведение чеков, пропорциональный возврат товаров, сверку Z-отчетов и выгрузку каталога медтехники.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "test_pos_api_key_bonus24",
+      "type": "string"
+    },
+    {
+      "key": "testPhone",
+      "value": "+77011234567",
+      "type": "string"
+    },
+    {
+      "key": "receiptId",
+      "value": "1C-REC-99901",
+      "type": "string"
+    },
+    {
+      "key": "refundReceiptId",
+      "value": "1C-REF-99901",
+      "type": "string"
+    },
+    {
+      "key": "shiftNumber",
+      "value": "101",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01. Поиск и регистрация клиента (/pos/customers/lookup)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"{{testPhone}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/customers/lookup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "customers",
+            "lookup"
+          ]
+        },
+        "description": "Поиск клиента по номеру телефона Казахстана (+77...). Если клиент ранее не совершал покупок, сервер автоматически выполняет регистрацию и открывает бонусный счет лояльности. Возвращает баланс и статус карты лояльности."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Customer lookup returns valid customer and loyalty profile\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"customer\");",
+              "    pm.expect(jsonData.customer).to.have.property(\"id\");",
+              "    pm.expect(jsonData.customer).to.have.property(\"phone\");",
+              "    pm.expect(jsonData).to.have.property(\"loyalty\");",
+              "    pm.expect(jsonData.loyalty).to.have.property(\"balance\");",
+              "    pm.expect(jsonData.loyalty).to.have.property(\"isFrozen\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Расчет скидки и кешбэка (/pos/orders/calculate)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"{{testPhone}}\",\n  \"totalAmountCents\": 3450000,\n  \"requestedDiscountCents\": 500000,\n  \"items\": [\n    {\n      \"sku\": \"OMR-M2-01\",\n      \"name\": \"Тонометр автоматический Omron M2 Basic\",\n      \"quantity\": 1,\n      \"priceCents\": 1850000\n    },\n    {\n      \"sku\": \"BW-PRO110\",\n      \"name\": \"Ингалятор компрессорный B.Well PRO-110\",\n      \"quantity\": 1,\n      \"priceCents\": 1600000\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/orders/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "orders",
+            "calculate"
+          ]
+        },
+        "description": "Онлайн-расчет кассового чека: проверяет лимит скидки (до 50% суммы чека и не более доступного баланса) и прогнозирует кешбэк (3% от доплаты деньгами)."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Calculation respects max 50% discount and 3% cashback\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.order.appliedDiscountCents).to.be.at.most(jsonData.order.maxDiscountCents);",
+              "    pm.expect(jsonData.order.cashbackRate).to.eql(0.03);",
+              "    pm.expect(jsonData.order.payableAmountCents).to.eql(jsonData.order.totalAmountCents - jsonData.order.appliedDiscountCents);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Фиксация чека продажи (/pos/orders/commit)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receiptId\": \"{{receiptId}}\",\n  \"phone\": \"{{testPhone}}\",\n  \"totalAmountCents\": 3450000,\n  \"discountCents\": 500000,\n  \"items\": [\n    {\n      \"sku\": \"OMR-M2-01\",\n      \"name\": \"Тонометр автоматический Omron M2 Basic\",\n      \"quantity\": 1,\n      \"priceCents\": 1850000\n    },\n    {\n      \"sku\": \"BW-PRO110\",\n      \"name\": \"Ингалятор компрессорный B.Well PRO-110\",\n      \"quantity\": 1,\n      \"priceCents\": 1600000\n    }\n  ],\n  \"cashierNote\": \"Касса №1, Оператор Алия\",\n  \"shiftNumber\": 101\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/orders/commit",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "orders",
+            "commit"
+          ]
+        },
+        "description": "Атомарное проведение чека продажи на кассе 1С: блокировка баланса клиента через SELECT FOR UPDATE, списание бонусов, начисление кешбэка 3% за доплату и дедупликация повторных вызовов по receiptId."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Order committed atomically with loyalty transactions\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.receiptId).to.eql(pm.collectionVariables.get(\"receiptId\") || \"1C-REC-99901\");",
+              "    pm.expect(jsonData).to.have.property(\"orderId\");",
+              "    pm.expect(jsonData.loyalty.pointsDebited).to.eql(500000);",
+              "    pm.expect(jsonData.order.payableAmountCents).to.eql(2950000);",
+              "    pm.expect(jsonData).to.have.property(\"committedAt\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Пропорциональный возврат чека (/pos/orders/refund)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receiptId\": \"{{receiptId}}\",\n  \"refundReceiptId\": \"{{refundReceiptId}}\",\n  \"returnAmountCents\": 1600000,\n  \"items\": [\n    {\n      \"sku\": \"BW-PRO110\",\n      \"name\": \"Ингалятор компрессорный B.Well PRO-110\",\n      \"quantity\": 1,\n      \"priceCents\": 1600000\n    }\n  ],\n  \"cashierNote\": \"Частичный возврат: ингалятор не подошел по комплектации\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/orders/refund",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "orders",
+            "refund"
+          ]
+        },
+        "description": "Пропорциональный расчет возврата: восстанавливает часть списанных бонусов на карту лояльности покупателя и аннулирует начисленный при покупке кешбэк пропорционально сумме возвращаемого товара."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Refund processed with proportional points restoration\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.refundReceiptId).to.eql(pm.collectionVariables.get(\"refundReceiptId\") || \"1C-REF-99901\");",
+              "    pm.expect(jsonData.loyalty).to.have.property(\"pointsRestored\");",
+              "    pm.expect(jsonData.loyalty).to.have.property(\"pointsRevoked\");",
+              "    pm.expect(jsonData.refund).to.have.property(\"refundCashAmountCents\");",
+              "    pm.expect(jsonData.refund.isFullRefund).to.be.false;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Закрытие смены и сверка Z-отчета (/pos/shifts/close)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shiftNumber\": 101,\n  \"openedAt\": \"2026-12-21T08:00:00.000Z\",\n  \"closedAt\": \"2026-12-21T20:00:00.000Z\",\n  \"oneCDiscountCents\": 500000,\n  \"oneCTotalSalesCents\": 3450000,\n  \"oneCReceiptsCount\": 1,\n  \"cashierNote\": \"Z-отчет смены №101 кассы №1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/shifts/close",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "shifts",
+            "close"
+          ]
+        },
+        "description": "Закрытие кассовой смены и автоматическая сверка скидок лояльности Z-отчета 1С со сводными данными сервера лояльности. Возвращает статус MATCHED или DISCREPANCY."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Shift closed and reconciliation result returned\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect([\"MATCHED\", \"DISCREPANCY\"]).to.include(jsonData.status);",
+              "    pm.expect(jsonData.summary).to.have.property(\"discountDiscrepancyCents\");",
+              "    pm.expect(jsonData).to.have.property(\"message\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Пакетная синхронизация номенклатуры (/pos/catalog/sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"sku\": \"OMR-M2-01\",\n      \"name\": \"Тонометр автоматический Omron M2 Basic\",\n      \"brand\": \"Omron\",\n      \"priceCents\": 1850000,\n      \"stockQuantity\": 24,\n      \"category\": \"Тонометры\"\n    },\n    {\n      \"sku\": \"ARM-FS913L\",\n      \"name\": \"Трость опорная Armed FS913L телескопическая\",\n      \"brand\": \"Armed\",\n      \"priceCents\": 450000,\n      \"stockQuantity\": 15,\n      \"category\": \"Средства реабилитации\"\n    },\n    {\n      \"sku\": \"BW-PRO110\",\n      \"name\": \"Ингалятор компрессорный B.Well PRO-110\",\n      \"brand\": \"B.Well\",\n      \"priceCents\": 1600000,\n      \"stockQuantity\": 18,\n      \"category\": \"Ингаляторы и небулайзеры\"\n    }\n  ],\n  \"syncSource\": \"1C_ENTERPRISE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/catalog/sync",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "catalog",
+            "sync"
+          ]
+        },
+        "description": "Пакетная синхронизация номенклатуры медтехники, цен в KZT (тиынах) и складских остатков из 1С в систему лояльности."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Catalog batch synchronized successfully\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.processedCount).to.be.at.least(1);",
+              "    pm.expect(jsonData.items).to.be.an(\"array\");",
+              "    pm.expect(jsonData).to.have.property(\"syncedAt\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

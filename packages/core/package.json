@@ -1,0 +1,50 @@
+{
+  "name": "@offerkit/core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./codes": "./src/codes/index.ts",
+    "./jobs": "./src/jobs/index.ts",
+    "./rules": "./src/rules/index.ts",
+    "./redemption": "./src/redemption/index.ts",
+    "./discount": "./src/discount/index.ts",
+    "./events": "./src/events/index.ts",
+    "./loyalty": "./src/loyalty/index.ts",
+    "./referrals": "./src/referrals/index.ts",
+    "./observability": "./src/observability/index.ts",
+    "./email": "./src/email/index.ts",
+    "./phone": "./src/phone/index.ts",
+    "./whatsapp": "./src/whatsapp/index.ts",
+    "./otp": "./src/otp/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=html --coverage.reporter=lcov --coverage.reporter=json-summary --passWithNoTests"
+  },
+  "dependencies": {
+    "@offerkit/contract": "workspace:*",
+    "@offerkit/db": "workspace:*",
+    "@opentelemetry/api": "^1.9.1",
+    "bullmq": "^5.77.0",
+    "drizzle-orm": "^0.45.2",
+    "ioredis": "^5.10.1",
+    "json-logic-js": "^2.0.5",
+    "pg": "^8.20.0",
+    "pino": "^10.3.1"
+  },
+  "devDependencies": {
+    "@offerkit/config": "workspace:*",
+    "@offerkit/sdk": "workspace:*",
+    "@types/json-logic-js": "^2.0.8",
+    "@types/node": "^25.6.2",
+    "@types/pg": "^8.20.0",
+    "fast-check": "^4.7.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  }
+}

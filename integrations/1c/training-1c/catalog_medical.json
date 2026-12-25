@@ -1,0 +1,601 @@
+{
+  "currency": "KZT",
+  "moneyUnit": "whole_tenge_1_to_1_no_x100",
+  "description": "Тренировочный каталог медтехники «Домашний доктор» (30 позиций: 24 обычных, 4 уценка/акция группы D, 2 ловушки без SKU). Все *Cents в целых тенге 1:1 (без ×100).",
+  "warehouses": [
+    "Основной склад (Абая)",
+    "Витрина / Касса №2"
+  ],
+  "priceTypes": [
+    "Розничная",
+    "Оптовая",
+    "Закупочная"
+  ],
+  "cashRegisters": [
+    "Касса №1 (АТОЛ-55Ф / Webkassa)",
+    "Касса №2 (РМК)"
+  ],
+  "marginGroupMultipliers": {
+    "A": 1.0,
+    "B": 0.7,
+    "C": 0.4,
+    "D": 0.0
+  },
+  "items": [
+    {
+      "sku": "DD-001",
+      "code1C": "ЦБ-000001",
+      "barcode": "4607011230014",
+      "name": "Инвалидная коляска механическая складная",
+      "brand": "Armed",
+      "category": "Реабилитация и средства передвижения",
+      "marginGroup": "A",
+      "priceCents": 118000,
+      "wholesalePriceCents": 98000,
+      "costCents": 76700,
+      "grossMarginPercent": 35.0,
+      "stockQuantity": 4,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 3,
+        "Витрина / Касса №2": 1
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-002",
+      "code1C": "ЦБ-000002",
+      "barcode": "4607011230021",
+      "name": "Ходунки шагающие регулируемые",
+      "brand": "B.Well",
+      "category": "Реабилитация и средства передвижения",
+      "marginGroup": "A",
+      "priceCents": 26500,
+      "wholesalePriceCents": 22000,
+      "costCents": 16960,
+      "grossMarginPercent": 36.0,
+      "stockQuantity": 8,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 6,
+        "Витрина / Касса №2": 2
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-014",
+      "code1C": "ЦБ-000014",
+      "barcode": "4607011230144",
+      "name": "Бандаж послеоперационный абдоминальный",
+      "brand": "Orlett",
+      "category": "Ортопедия и фиксация",
+      "marginGroup": "A",
+      "priceCents": 18500,
+      "wholesalePriceCents": 15200,
+      "costCents": 11100,
+      "grossMarginPercent": 40.0,
+      "stockQuantity": 14,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 10,
+        "Витрина / Касса №2": 4
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-016",
+      "code1C": "ЦБ-000016",
+      "barcode": "4607011230168",
+      "name": "Корсет пояснично-крестцовый полужёсткий",
+      "brand": "Orlett",
+      "category": "Ортопедия и фиксация",
+      "marginGroup": "A",
+      "priceCents": 34500,
+      "wholesalePriceCents": 28600,
+      "costCents": 20700,
+      "grossMarginPercent": 40.0,
+      "stockQuantity": 10,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 7,
+        "Витрина / Касса №2": 3
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-017",
+      "code1C": "ЦБ-000017",
+      "barcode": "4607011230175",
+      "name": "Ортез коленный с шарнирами",
+      "brand": "Medi",
+      "category": "Ортопедия и фиксация",
+      "marginGroup": "A",
+      "priceCents": 42000,
+      "wholesalePriceCents": 34900,
+      "costCents": 25200,
+      "grossMarginPercent": 40.0,
+      "stockQuantity": 7,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 5,
+        "Витрина / Касса №2": 2
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-020",
+      "code1C": "ЦБ-000020",
+      "barcode": "4607011230205",
+      "name": "Компрессионные чулки 2 класс компрессии",
+      "brand": "Bauerfeind",
+      "category": "Ортопедия и фиксация",
+      "marginGroup": "A",
+      "priceCents": 36000,
+      "wholesalePriceCents": 29900,
+      "costCents": 21600,
+      "grossMarginPercent": 40.0,
+      "stockQuantity": 11,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 8,
+        "Витрина / Касса №2": 3
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-024",
+      "code1C": "ЦБ-000024",
+      "barcode": "4607011230243",
+      "name": "Подушка ортопедическая с эффектом памяти для сна",
+      "brand": "Trelax",
+      "category": "Ортопедия и фиксация",
+      "marginGroup": "A",
+      "priceCents": 22900,
+      "wholesalePriceCents": 18900,
+      "costCents": 14400,
+      "grossMarginPercent": 37.12,
+      "stockQuantity": 14,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 9,
+        "Витрина / Касса №2": 5
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-036",
+      "code1C": "ЦБ-000036",
+      "barcode": "4015672110364",
+      "name": "Тонометр автоматический на плечо с адаптером M3 Comfort",
+      "brand": "Omron",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "A",
+      "priceCents": 44500,
+      "wholesalePriceCents": 41500,
+      "costCents": 39000,
+      "grossMarginPercent": 12.36,
+      "stockQuantity": 16,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 12,
+        "Витрина / Касса №2": 4
+      },
+      "isPromoOrMarkdown": false,
+      "notes": "Узкая маржа 12.36% — тест срабатывания защиты минимальной маржи 10% (макс. скидка 1166 ₸ вместо 15% = 6675 ₸)."
+    },
+    {
+      "sku": "DD-041",
+      "code1C": "ЦБ-000041",
+      "barcode": "4607011230410",
+      "name": "Термометр инфракрасный бесконтактный WF-4000",
+      "brand": "B.Well",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "A",
+      "priceCents": 15900,
+      "wholesalePriceCents": 13200,
+      "costCents": 10335,
+      "grossMarginPercent": 35.0,
+      "stockQuantity": 20,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 14,
+        "Витрина / Касса №2": 6
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-042",
+      "code1C": "ЦБ-000042",
+      "barcode": "4015672110425",
+      "name": "Небулайзер компрессорный детский и взрослый NE-C28",
+      "brand": "Omron",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "A",
+      "priceCents": 46800,
+      "wholesalePriceCents": 39800,
+      "costCents": 31800,
+      "grossMarginPercent": 32.05,
+      "stockQuantity": 8,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 6,
+        "Витрина / Касса №2": 2
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-043",
+      "code1C": "ЦБ-000043",
+      "barcode": "4607011230434",
+      "name": "Кислородный концентратор домашний 5 л/мин",
+      "brand": "Armed",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "A",
+      "priceCents": 265000,
+      "wholesalePriceCents": 245000,
+      "costCents": 230000,
+      "grossMarginPercent": 13.21,
+      "stockQuantity": 2,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 2,
+        "Витрина / Касса №2": 0
+      },
+      "isPromoOrMarkdown": false,
+      "notes": "Узкая маржа 13.21% — тест срабатывания защиты минимальной маржи 10% (макс. скидка 9444 ₸ вместо 15% = 39750 ₸)."
+    },
+    {
+      "sku": "DD-051",
+      "code1C": "ЦБ-000051",
+      "barcode": "4607011230519",
+      "name": "Облучатель-рециркулятор бактерицидный настенный",
+      "brand": "Дезар",
+      "category": "Климат, очистка и обеззараживание воздуха",
+      "marginGroup": "A",
+      "priceCents": 59000,
+      "wholesalePriceCents": 49500,
+      "costCents": 38900,
+      "grossMarginPercent": 34.07,
+      "stockQuantity": 5,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 4,
+        "Витрина / Касса №2": 1
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-055",
+      "code1C": "ЦБ-000055",
+      "barcode": "4607011230557",
+      "name": "Аппарат магнитотерапии Алмаг-01",
+      "brand": "Еламед",
+      "category": "Физиотерапия, массаж и прогревание",
+      "marginGroup": "A",
+      "priceCents": 56000,
+      "wholesalePriceCents": 47600,
+      "costCents": 37500,
+      "grossMarginPercent": 33.04,
+      "stockQuantity": 7,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 5,
+        "Витрина / Касса №2": 2
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-037",
+      "code1C": "ЦБ-000037",
+      "barcode": "4015630060375",
+      "name": "Глюкометр высокоточный Instant",
+      "brand": "Accu-Chek",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "B",
+      "priceCents": 14500,
+      "wholesalePriceCents": 12200,
+      "costCents": 9860,
+      "grossMarginPercent": 32.0,
+      "stockQuantity": 16,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 11,
+        "Витрина / Касса №2": 5
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-040",
+      "code1C": "ЦБ-000040",
+      "barcode": "6931524900408",
+      "name": "Пульсоксиметр напалечный SpO2 OLED",
+      "brand": "Choicemmed",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "B",
+      "priceCents": 11200,
+      "wholesalePriceCents": 9400,
+      "costCents": 7390,
+      "grossMarginPercent": 34.02,
+      "stockQuantity": 21,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 15,
+        "Витрина / Касса №2": 6
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-047",
+      "code1C": "ЦБ-000047",
+      "barcode": "4607011230472",
+      "name": "Ирригатор полости рта стационарный + 5 насадок",
+      "brand": "B.Well",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "B",
+      "priceCents": 28900,
+      "wholesalePriceCents": 24300,
+      "costCents": 19650,
+      "grossMarginPercent": 32.01,
+      "stockQuantity": 9,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 6,
+        "Витрина / Касса №2": 3
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-071",
+      "code1C": "ЦБ-000071",
+      "barcode": "4607011230717",
+      "name": "Крем-бальзам для диабетической стопы с мочевиной 10%",
+      "brand": "DiaDerm",
+      "category": "Товары при диабете",
+      "marginGroup": "B",
+      "priceCents": 3800,
+      "wholesalePriceCents": 3150,
+      "costCents": 2500,
+      "grossMarginPercent": 34.21,
+      "stockQuantity": 30,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 22,
+        "Витрина / Касса №2": 8
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-074",
+      "code1C": "ЦБ-000074",
+      "barcode": "4607011230748",
+      "name": "Аспиратор назальный детский электронный WC-150",
+      "brand": "B.Well",
+      "category": "Мама и малыш",
+      "marginGroup": "B",
+      "priceCents": 13800,
+      "wholesalePriceCents": 11600,
+      "costCents": 9250,
+      "grossMarginPercent": 32.97,
+      "stockQuantity": 11,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 8,
+        "Витрина / Касса №2": 3
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-026",
+      "code1C": "ЦБ-000026",
+      "barcode": "5900516690267",
+      "name": "Подгузники для взрослых ночные (30 шт., размер L)",
+      "brand": "Seni",
+      "category": "Уход за лежачими больными и гигиена",
+      "marginGroup": "C",
+      "priceCents": 14800,
+      "wholesalePriceCents": 12900,
+      "costCents": 10950,
+      "grossMarginPercent": 26.01,
+      "stockQuantity": 30,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 24,
+        "Витрина / Касса №2": 6
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-028",
+      "code1C": "ЦБ-000028",
+      "barcode": "4049500920281",
+      "name": "Пелёнки впитывающие одноразовые 60×90 см (30 шт.)",
+      "brand": "Hartmann",
+      "category": "Уход за лежачими больными и гигиена",
+      "marginGroup": "C",
+      "priceCents": 7900,
+      "wholesalePriceCents": 6900,
+      "costCents": 5850,
+      "grossMarginPercent": 25.95,
+      "stockQuantity": 40,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 30,
+        "Витрина / Касса №2": 10
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-038",
+      "code1C": "ЦБ-000038",
+      "barcode": "4015630060382",
+      "name": "Тест-полоски для глюкометра (50 шт.)",
+      "brand": "Accu-Chek",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "C",
+      "priceCents": 9800,
+      "wholesalePriceCents": 8600,
+      "costCents": 7350,
+      "grossMarginPercent": 25.0,
+      "stockQuantity": 37,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 25,
+        "Витрина / Касса №2": 12
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-063",
+      "code1C": "ЦБ-000063",
+      "barcode": "4607011230632",
+      "name": "Маски медицинские трёхслойные (уп. 50 шт.)",
+      "brand": "Амедис",
+      "category": "Расходные медицинские материалы и аптечки",
+      "marginGroup": "C",
+      "priceCents": 2400,
+      "wholesalePriceCents": 2050,
+      "costCents": 1700,
+      "grossMarginPercent": 29.17,
+      "stockQuantity": 100,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 80,
+        "Витрина / Касса №2": 20
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-064",
+      "code1C": "ЦБ-000064",
+      "barcode": "4607011230649",
+      "name": "Перчатки смотровые нитриловые неопудренные (100 шт.)",
+      "brand": "Benovy",
+      "category": "Расходные медицинские материалы и аптечки",
+      "marginGroup": "C",
+      "priceCents": 5800,
+      "wholesalePriceCents": 5000,
+      "costCents": 4200,
+      "grossMarginPercent": 27.59,
+      "stockQuantity": 55,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 40,
+        "Витрина / Касса №2": 15
+      },
+      "isPromoOrMarkdown": false
+    },
+    {
+      "sku": "DD-067-10",
+      "code1C": "ЦБ-000067",
+      "barcode": "4607011230670",
+      "name": "Салфетки марлевые стерильные 16×14 (мини-упаковка 10 шт.)",
+      "brand": "ВераМед",
+      "category": "Расходные медицинские материалы и аптечки",
+      "marginGroup": "C",
+      "priceCents": 850,
+      "wholesalePriceCents": 720,
+      "costCents": 590,
+      "grossMarginPercent": 30.59,
+      "stockQuantity": 85,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 60,
+        "Витрина / Касса №2": 25
+      },
+      "isPromoOrMarkdown": false,
+      "notes": "Мини-упаковка на базе DD-067 с ценой ниже порога начисления 1000 ₸ для чистого теста below_min_threshold."
+    },
+    {
+      "sku": "DD-032-MD",
+      "code1C": "ЦБ-000901",
+      "barcode": "4607011239017",
+      "name": "Судно медицинское подкладное с крышкой (уценка — потёртость упаковки)",
+      "brand": "Полимербыт",
+      "category": "Уценка / Уход за лежачими больными",
+      "marginGroup": "D",
+      "priceCents": 2500,
+      "wholesalePriceCents": 2300,
+      "costCents": 2100,
+      "grossMarginPercent": 16.0,
+      "stockQuantity": 4,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 3,
+        "Витрина / Касса №2": 1
+      },
+      "isPromoOrMarkdown": true
+    },
+    {
+      "sku": "DD-053-SALE",
+      "code1C": "ЦБ-000902",
+      "barcode": "4607011239024",
+      "name": "Солевая лампа гималайская «Скала» 3–4 кг (акция — распродажа витрины)",
+      "brand": "Wonder Life",
+      "category": "Акция / Распродажа",
+      "marginGroup": "D",
+      "priceCents": 6900,
+      "wholesalePriceCents": 6300,
+      "costCents": 5800,
+      "grossMarginPercent": 15.94,
+      "stockQuantity": 4,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 2,
+        "Витрина / Касса №2": 2
+      },
+      "isPromoOrMarkdown": true
+    },
+    {
+      "sku": "DD-062-PROMO",
+      "code1C": "ЦБ-000903",
+      "barcode": "4607011239031",
+      "name": "Аптечка домашняя и автомобильная универсальная (акция -20%)",
+      "brand": "ФЭСТ",
+      "category": "Акция / Расходные материалы",
+      "marginGroup": "D",
+      "priceCents": 4960,
+      "wholesalePriceCents": 4500,
+      "costCents": 4100,
+      "grossMarginPercent": 17.34,
+      "stockQuantity": 20,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 15,
+        "Витрина / Касса №2": 5
+      },
+      "isPromoOrMarkdown": true
+    },
+    {
+      "sku": "DD-076-DISC",
+      "code1C": "ЦБ-000904",
+      "barcode": "4607011239048",
+      "name": "Бутылочка антиколиковая 260 мл (уценка — дисконт)",
+      "brand": "Philips Avent",
+      "category": "Уценка / Мама и малыш",
+      "marginGroup": "D",
+      "priceCents": 3900,
+      "wholesalePriceCents": 3600,
+      "costCents": 3250,
+      "grossMarginPercent": 16.67,
+      "stockQuantity": 5,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 4,
+        "Витрина / Касса №2": 1
+      },
+      "isPromoOrMarkdown": true
+    },
+    {
+      "sku": "",
+      "code1C": "ЦБ-000998",
+      "barcode": "",
+      "name": "Батарейки для слухового аппарата (карточка без артикула)",
+      "brand": "Исток-Аудио",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "C",
+      "priceCents": 1800,
+      "wholesalePriceCents": 1500,
+      "costCents": 1200,
+      "grossMarginPercent": 33.33,
+      "stockQuantity": 30,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 20,
+        "Витрина / Касса №2": 10
+      },
+      "isPromoOrMarkdown": false,
+      "notes": "БОЕВАЯ ЛОВУШКА #1: пустая строка sku (\"\"). POST /pos/catalog/sync отклонит эту позицию (sku: min(1))."
+    },
+    {
+      "sku": null,
+      "code1C": "ЦБ-000999",
+      "barcode": "",
+      "name": "Чехол запасной для тонометра (незаполненный SKU в 1С)",
+      "brand": "Omron",
+      "category": "Домашняя медицинская техника и приборы",
+      "marginGroup": "B",
+      "priceCents": 3500,
+      "wholesalePriceCents": 2900,
+      "costCents": 2300,
+      "grossMarginPercent": 34.29,
+      "stockQuantity": 7,
+      "stockByWarehouse": {
+        "Основной склад (Абая)": 7,
+        "Витрина / Касса №2": 0
+      },
+      "isPromoOrMarkdown": false,
+      "notes": "БОЕВАЯ ЛОВУШКА #2: sku = null. Агент обязан отловить и отфильтровать/запросить исправление до синхронизации."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "offerkit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@11.20.0+sha512.9a6f330a95b66446ea088faf1521405a8a01f07fde7124cc9958dfed52d4bb436737e65b08f85f37b46fcba375092558ac51262b816844b22f63406ed166bfee",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:1c": "vitest run integrations/1c/",
+    "test:1c-mock": "tsx scripts/test-1c-mock.ts",
+    "report:trigger": "pnpm --filter @offerkit/worker report:trigger",
+    "test:coverage": "turbo run test:coverage",
+    "fallow": "pnpm dlx fallow",
+    "prepare": "lefthook install || true",
+    "seed:domashniy-doktor": "tsx scripts/seed-domashniy-doktor/seed.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "turbo run build --filter=@offerkit/sdk --filter=@offerkit/cli --filter=@offerkit/mcp && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@vitest/coverage-v8": "4.1.12",
+    "eslint": "^9.39.4",
+    "lefthook": "^2.1.6",
+    "turbo": "^2.9.14",
+    "tsx": "^4.19.3"
+  }
+}
