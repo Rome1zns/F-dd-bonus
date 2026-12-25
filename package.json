@@ -26,11 +26,11 @@
     "release": "turbo run build --filter=@offerkit/sdk --filter=@offerkit/cli --filter=@offerkit/mcp && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.0",
-    "@vitest/coverage-v8": "4.1.12",
-    "eslint": "^9.39.4",
-    "lefthook": "^2.1.6",
-    "turbo": "^2.9.14",
-    "tsx": "^4.19.3"
+    "@changesets/cli": "^3.2.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "^10.17.0",
+    "lefthook": "^2.3.3",
+    "turbo": "^2.11.17",
+    "tsx": "^4.23.16"
   }
 }
