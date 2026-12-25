@@ -29,20 +29,20 @@
   "dependencies": {
     "@offerkit/contract": "workspace:*",
     "@offerkit/db": "workspace:*",
-    "@opentelemetry/api": "^1.9.1",
-    "bullmq": "^5.77.0",
-    "drizzle-orm": "^0.45.2",
-    "ioredis": "^5.10.1",
+    "@opentelemetry/api": "^1.10.0",
+    "bullmq": "^6.9.0",
+    "drizzle-orm": "^0.45.4",
+    "ioredis": "^6.2.0",
     "json-logic-js": "^2.0.5",
-    "pg": "^8.20.0",
-    "pino": "^10.3.1"
+    "pg": "^8.23.1",
+    "pino": "^10.4.0"
   },
   "devDependencies": {
     "@offerkit/config": "workspace:*",
     "@offerkit/sdk": "workspace:*",
     "@types/json-logic-js": "^2.0.8",
     "@types/node": "^25.6.2",
-    "@types/pg": "^8.20.0",
+    "@types/pg": "^8.23.1",
     "fast-check": "^4.7.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
