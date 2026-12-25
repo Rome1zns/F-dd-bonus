@@ -53,10 +53,10 @@
   "devDependencies": {
     "@offerkit/config": "workspace:*",
     "@offerkit/contract": "workspace:*",
-    "@types/node": "^20.19.40",
-    "tsdown": "^0.22.0",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.12"
+    "@types/node": "^26.6.12",
+    "tsdown": "^0.23.11",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
